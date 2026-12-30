@@ -1,0 +1,16 @@
+﻿services:
+  ferramentas-dev:
+    image: ferramentas-dev:latest
+    restart: unless-stopped
+    volumes:
+      - /root/projetos/ferramentas_desenvolvimento_ia_360:/workspace
+    environment:
+      CODE_SERVER_PASSWORD: ${CODE_SERVER_PASSWORD}
+      ORCA_PAIRING_ADDRESS: ${ORCA_PAIRING_ADDRESS}
+    ports:
+      - "6768:6768"
+    networks:
+      - coolify
+networks:
+  coolify:
+    external: true
