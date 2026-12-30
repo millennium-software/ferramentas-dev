@@ -1,6 +1,7 @@
 ﻿services:
   ferramentas-dev:
     image: ferramentas-dev:latest
+    pull_policy: never
     restart: unless-stopped
     volumes:
       - /root/projetos/ferramentas_desenvolvimento_ia_360:/workspace
