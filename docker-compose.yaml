@@ -10,6 +10,8 @@
       ORCA_PAIRING_ADDRESS: ${ORCA_PAIRING_ADDRESS}
     ports:
       - "6768:6768"
+    expose:
+      - "8080"
     networks:
       - coolify
 networks:
