@@ -13,6 +13,15 @@
       - "6768:6768"
     networks:
       - coolify
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=coolify"
+      - "traefik.http.routers.ferramentas-ide.rule=Host(erramentas-vibe-coding-ia-360.millgest.com.br) && PathPrefix(/ide)"
+      - "traefik.http.routers.ferramentas-ide.entrypoints=https"
+      - "traefik.http.routers.ferramentas-ide.tls=true"
+      - "traefik.http.routers.ferramentas-ide.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.ferramentas-ide.service=ferramentas-ide"
+      - "traefik.http.services.ferramentas-ide.loadbalancer.server.port=8080"
 networks:
   coolify:
     external: true
