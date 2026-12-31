@@ -16,7 +16,7 @@
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=coolify"
-      - "traefik.http.routers.ferramentas-ide.rule=Host(erramentas-vibe-coding-ia-360.millgest.com.br) && PathPrefix(/ide)"
+      - "traefik.http.routers.ferramentas-ide.rule=Host(`ferramentas-vibe-coding-ia-360.millgest.com.br`) && PathPrefix(`/ide`)"
       - "traefik.http.routers.ferramentas-ide.entrypoints=https"
       - "traefik.http.routers.ferramentas-ide.tls=true"
       - "traefik.http.routers.ferramentas-ide.tls.certresolver=letsencrypt"
