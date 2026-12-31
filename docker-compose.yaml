@@ -20,7 +20,9 @@
       - "traefik.http.routers.ferramentas-ide.entrypoints=https"
       - "traefik.http.routers.ferramentas-ide.tls=true"
       - "traefik.http.routers.ferramentas-ide.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.ferramentas-ide.middlewares=ide-strip"
       - "traefik.http.routers.ferramentas-ide.service=ferramentas-ide"
+      - "traefik.http.middlewares.ide-strip.stripprefix.prefixes=/ide"
       - "traefik.http.services.ferramentas-ide.loadbalancer.server.port=8080"
 networks:
   coolify:
